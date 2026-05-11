@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codynamic-sensor-data"
+version = "0.2.0"
+description = "Type-polymorphic, sheaf-theoretic library for causally consistent sensor fusion and state estimation."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Arthur Petron" }]
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0", "hypothesis>=6.100"]
+
+[tool.setuptools.packages.find]
+include = ["codynamic_sensor_data*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
