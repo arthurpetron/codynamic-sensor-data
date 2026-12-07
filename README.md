@@ -254,6 +254,17 @@ print(event.evidence["present_pull"])
 Arrival-order detectors are skipped for late samples by default. The late sample
 is handled by the rewind path instead of being mistaken for a temporal jump.
 
+### Auditing observation arrival order
+
+Two arrival orders can produce the same final readout and still disagree after
+one observation is withheld. For short logs, `audit_observation_orders` replays
+matched subsets of named observations on fresh simulators with the same prior
+and applied controls. It returns a smallest-deletion witness with both readouts
+when they differ. The [runnable example](examples/audit_observation_orders.py)
+shows how deleting a reference sample exposes an encoder-triggered rewind.
+The audit uses exhaustive replay of Nathan K's
+[matched-deletion criterion](https://github.com/59thProfile/Deletion-Equivalence-of-Histories/blob/0c7764aa0126aad82c8bad8452041c9667d37b0e/paper/paper.tex#L187-L211).
+
 ### Realtime indicator
 
 ```python
